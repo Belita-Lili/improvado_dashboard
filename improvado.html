@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Improvado · Executive Summary</title>
+<meta name="claude:search" content="Improvado-style marketing dashboard: purple sidebar, top filters, eight KPI cards with sparklines, line chart by channel, performance tables by channel, source and campaign, and a button to download the executive report as a one-page PDF. Synthetic data.">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1b2e;--mute:#6b6880;--line:#e6e3ef;--side:#2a1f5c;--side2:#3a2d7a;--pink:#ff2d7a;--p:#7b2fd0;--tint:#e6d7f7;--good:#1f9d55;--bad:#e03a3a;color-scheme:light}
+*{box-sizing:border-box}html,body{background:#eceaf2}
+body{margin:0;color:var(--ink);font:500 12.5px/1.4 Quicksand,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#d9d4f2;padding:18px 0;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:8px;padding:0 18px 22px;font-size:20px;font-weight:700;color:#fff}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font:700 11px Quicksand;font-style:normal}
+aside h6{margin:6px 18px;font-size:12px;font-weight:500;color:#a79fd6}
+aside a{display:block;padding:8px 18px;cursor:pointer;font-size:12px;border-left:3px solid transparent;color:#d9d4f2}
+aside a.s{padding-left:34px;font-size:11.5px}aside a:hover{background:var(--side2)}
+aside a.on{background:var(--side2);border-left-color:var(--pink);color:#fff;font-weight:700}
+aside a:focus-visible,button:focus-visible,select:focus-visible,th:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.top{background:var(--side);display:flex;gap:10px;padding:8px 14px;align-items:center;flex-wrap:wrap}
+select{font:inherit;font-size:11.5px;color:#fff;background:#ffffff14;border:1px solid #ffffff40;border-radius:6px;padding:6px 10px;min-width:130px}
+select option{color:#111;background:#fff}
+.top .sp{flex:1}#msg{font-size:11px;color:#d9d4f2}
+#pdf{font:700 12px Quicksand,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:7px;padding:8px 16px;cursor:pointer}#pdf:hover{filter:brightness(1.08)}
+main{min-width:0}.in{padding:14px}
+.card{background:#fff;border-radius:10px;box-shadow:0 2px 8px #3b2a7a1f;padding:12px;min-width:0}
+.card h2{margin:0 0 6px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 i{width:18px;height:18px;border-radius:5px;background:var(--p);display:inline-block}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;align-items:start}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{text-align:center;height:132px;display:flex;flex-direction:column;align-items:center}
+.kpi .n{font-size:11px;color:var(--mute)}.kpi .v{font-size:24px;font-weight:500;line-height:1.2}.kpi .d{font-size:10.5px;font-weight:600}
+.kpi svg{width:100%;flex:1;min-height:0;margin-top:4px}
+.up{color:var(--good)}.dn{color:var(--bad)}.nu{color:var(--mute)}
+.ch svg{width:100%;height:auto;display:block}.big{margin-top:14px}
+.hd2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hd2 select{color:var(--ink);background:#fff;border-color:var(--line);min-width:0;padding:3px 8px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:11px;color:var(--mute);margin-bottom:4px}.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.side{display:flex;flex-direction:column;gap:14px}.sc{overflow:auto;max-height:300px}
+table{border-collapse:collapse;width:100%;font-size:10.5px;white-space:nowrap}
+th{color:var(--mute);font-weight:500;text-align:right;padding:3px 6px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+td{padding:5px 6px;border-bottom:1px solid #f1eff6;text-align:right}th:first-child,td:first-child{text-align:left}
+td.tn{background:var(--tint)}td:first-child{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}.span3{grid-column:1/-1}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+#tip{position:fixed;pointer-events:none;background:#1f1b2e;color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;display:none;z-index:9}
+@media (max-width:1150px){.lay{grid-template-columns:1fr}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{flex-direction:row;overflow-x:auto;padding:8px;gap:6px}aside .logo,aside h6{display:none}aside a,aside a.s{white-space:nowrap;border:1px solid var(--side2);border-radius:16px;padding:6px 12px}aside a.on{border-color:var(--pink)}.kp{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}select{flex:1 1 130px}}
+</style></head>
+<body><div class="app">
+<aside id="nav"><div class="logo"><i>im</i>improvado</div>
+<h6>Marketing Insights</h6>
+<a data-f="all" tabindex="0" role="button">Cross-Channel</a>
+<a class="s" data-v="exec" tabindex="0" role="button">Executive Summary</a><a class="s" data-v="perf" tabindex="0" role="button">Channel Performance</a><a class="s" data-v="seg" tabindex="0" role="button">Channel Segments &amp; Trends</a>
+<a data-f="paid" tabindex="0" role="button">Paid Ads x Google Analytics</a><a data-f="search" tabindex="0" role="button">Paid Search</a><a data-f="social" tabindex="0" role="button">Paid Social</a><a data-f="seo" tabindex="0" role="button">Search Engine Opt.</a><a data-f="osocial" tabindex="0" role="button">Organic Social</a><a data-f="prog" tabindex="0" role="button">Programmatic</a><a data-f="ecom" tabindex="0" role="button">eCommerce</a></aside>
+<main>
+<div class="top"><select id="fS" aria-label="Data source"><option value="all">Data source</option></select>
+<select id="fC" aria-label="Channel"><option value="all">Channel</option><option value="paid">Paid channels only</option></select>
+<select id="fK" aria-label="Campaign"><option value="all">Campaign</option></select>
+<select id="fP" aria-label="Period"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="160">Last 160 days</option><option value="341">Year 2026 to date</option></select>
+<span class="sp"></span><span id="msg" role="status"></span><button id="pdf" type="button">Executive report</button></div>
+<div class="in"><div id="empty" class="card empty" hidden>No results for this filter combination. Adjust channel, source or campaign.</div>
+<div id="body"><div class="lay"><div>
+<div class="kp" id="kpis"></div>
+<div class="card ch big" data-s="exec perf"><div class="hd2"><h2 id="c1t">Impressions by channel</h2><select id="fM" aria-label="Metric"><option value="imp">Impressions</option><option value="cv">Conversions</option><option value="ctr">CTR (%)</option><option value="cpc">CPC (USD)</option></select></div><div class="lg" id="l1"></div><div id="c1"></div></div></div>
+<div class="side"><div class="card" data-s="exec perf"><h2><i></i>Channel Performance</h2><div class="sc" id="t1"></div></div>
+<div class="card" data-s="exec perf seg"><h2><i style="background:#e0457b"></i>Data Source Performance</h2><div class="sc" id="t2"></div></div>
+<div class="card" data-s="exec seg"><h2><i></i>Campaign Performance</h2><div class="sc" id="t3"></div></div></div></div>
+<div class="g3" data-s="exec seg">
+<div class="card ch"><h2>Spend vs. conversions by campaign</h2><div id="c4"></div></div>
+<div class="card ch"><h2>CPA by channel (lower is better)</h2><div id="c2"></div></div>
+<div class="card ch"><h2>Budget distribution</h2><div id="c3"></div></div>
+<div class="card ch"><h2>CTR and CPC over time</h2><div id="c5"></div><div id="c6"></div></div>
+<div class="card ch"><h2>Conversions by channel</h2><div id="c7"></div></div>
+<div class="card ch"><h2>Conversions by data source</h2><div id="c8"></div></div>
+<div class="card ch span3"><h2>Campaign ranking (conversions)</h2><div id="c9"></div></div></div></div></div></div>
+</main></div><div id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const CFG={seed:7,days:341,start:Date.UTC(2026,0,1),noise:.15,trend:1,
+ anom:[{c:5,t:290,len:6,k:.4},{c:9,t:200,len:4,k:1.8}]};
+// [campaign, channel, source, base impressions/day, CTR, CPC USD, conv. rate, trend]
+const CAMP=[
+['Retargeting Display','Programmatic','StackAdapt',42000,.004,1.9,.035,.004],
+['Brand Video Reach','Programmatic','Amazon Ad Server',65000,.002,2.4,.02,.002],
+['Prospecting Native','Programmatic','StackAdapt',30000,.003,2.2,.025,-.001],
+['Brand Search','Paid Search','Google Ads',6000,.075,.9,.11,.002],
+['Generic Search','Paid Search','Google Ads',14000,.032,2.1,.05,.0015],
+['Competitor Search','Paid Search','Bing Ads',4500,.028,2.6,.04,-.002],
+['Shopping Ads','Paid Search','Google Ads',9000,.021,1.3,.06,.003],
+['LinkedIn Lead Gen','Paid Social','LinkedIn Ads',8000,.0065,6.8,.045,.001],
+['Facebook Prospecting','Paid Social','Facebook Ads',38000,.011,1.4,.022,-.002],
+['Facebook Retargeting','Paid Social','Facebook Ads',15000,.014,1.1,.05,.002],
+['SEO Blog','Organic','Organic (GA)',20000,.028,0,.018,.003],
+['Organic Social','Organic','Organic (GA)',12000,.017,0,.012,.001]];
+const CHS=['Programmatic','Paid Search','Paid Social','Organic'];
+const SRCS=['Amazon Ad Server','StackAdapt','LinkedIn Ads','Facebook Ads','Google Ads','Bing Ads','Organic (GA)'];
+const CC=['#7b2fd0','#e0457b','#4fb6f2','#ef7d22'];
+let _s=CFG.seed;const rnd=()=>(_s=_s*16807%2147483647)/2147483647;
+const jit=a=>1+(rnd()-.5)*2*a;
+const WK=[1.05,1.07,1.06,1.03,.98,.82,.78];
+const ROWS=[];
+CAMP.forEach((c,i)=>{for(let t=0;t<CFG.days;t++){
+  const g=1+c[7]*CFG.trend*t/10,se=1+.08*Math.sin(t/54+i);
+  const imp=Math.round(c[3]*WK[(t+3)%7]*se*g*jit(CFG.noise));
+  let clk=Math.min(imp,Math.round(imp*c[4]*jit(.15)*(1+c[7]*.4*t/10)));
+  CFG.anom.forEach(a=>{if(a.c===i&&t>=a.t&&t<a.t+a.len)clk=Math.min(imp,Math.round(clk*a.k))});
+  const cv=Math.min(clk,Math.round(clk*c[6]*jit(.2)));
+  const sp=c[1]==='Organic'?0:+(clk*c[5]*jit(.1)).toFixed(2);
+  ROWS.push({c:i,t,imp,clk,sp,cv})}});
+// ---- single source of truth for metrics ----
+const dv=(a,b)=>b>0?a/b:null;
+function A(rows){const o={imp:0,clk:0,sp:0,cv:0};
+  for(const x of rows){o.imp+=x.imp;o.clk+=x.clk;o.sp+=x.sp;o.cv+=x.cv}
+  o.ctr=dv(o.clk*100,o.imp);const pd=o.sp>0;o.cpc=pd?dv(o.sp,o.clk):null;o.cpm=pd?dv(o.sp*1000,o.imp):null;
+  o.cpa=pd?dv(o.sp,o.cv):null;o.cvr=dv(o.cv*100,o.clk);o.cpk=pd?dv(o.cv*1000,o.sp):null;return o}
+const dl=(a,b)=>a==null||b==null||b===0?null:(a-b)/b*100;
+const es=(v,d=0)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const F={n0:v=>v==null?'—':es(v),
+ k:v=>v==null?'—':v>=1e6?es(v/1e6,2)+' M':v>=1e4?es(v/1e3,1)+' K':es(v),
+ $:v=>v==null?'—':'$'+es(v,v>=100?0:2),$$:v=>v==null?'—':'$'+es(v,2),
+ p:v=>v==null?'—':es(v,2)+'%',d:v=>v==null?'—':(v>=0?'+':'')+es(v,1)+'%'};
+const dayStr=t=>{const d=new Date(CFG.start+t*864e5);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')};
+const corr=(a,b)=>{const n=a.length;if(n<3)return null;const ma=a.reduce((x,y)=>x+y)/n,mb=b.reduce((x,y)=>x+y)/n;
+  let s=0,x=0,y=0;for(let i=0;i<n;i++){s+=(a[i]-ma)*(b[i]-mb);x+=(a[i]-ma)**2;y+=(b[i]-mb)**2}return x&&y?s/Math.sqrt(x*y):null};
+const $=i=>document.getElementById(i);
+const st={v:'exec',per:90,ch:'all',src:'all',camp:'all',m:'imp',q:'',sort:{}};
+CHS.forEach(c=>$('fC').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+SRCS.forEach(c=>$('fS').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+CAMP.forEach(c=>$('fK').insertAdjacentHTML('beforeend',`<option>${c[0]}</option>`));
+let M,R;
+const sz=()=>st.per<=30?1:7;
+const bk=(rows,lo)=>{const b=[];for(const r of rows)(b[Math.floor((r.t-lo)/sz())]??=[]).push(r);return Array.from(b,x=>x||[])};
+function compute(){
+  const n=st.per,hi=CFG.days-1,lo=n>=CFG.days?0:hi-n+1,plo=lo-n;
+  const ok=r=>{const c=CAMP[r.c];return(st.ch==='all'||(st.ch==='paid'?c[1]!=='Organic':c[1]===st.ch))&&(st.src==='all'||c[2]===st.src)&&(st.camp==='all'||c[0]===st.camp)};
+  const f=ROWS.filter(ok),cur=f.filter(r=>r.t>=lo),prv=plo>=0?f.filter(r=>r.t>=plo&&r.t<lo):null;
+  const grp=(rows,key)=>{const m={};for(const r of rows)(m[key(r)]??=[]).push(r);return m};
+  const G=(key,lab)=>{const g=grp(cur,key),p=prv?grp(prv,key):{};return Object.keys(g).map(k=>{const a=A(g[k]),b=p[k]?A(p[k]):null;return{k:lab(k),key:k,...a,dcv:b?dl(a.cv,b.cv):null,dimp:b?dl(a.imp,b.imp):null,dctr:b?dl(a.ctr,b.ctr):null}})};
+  M={lo,hi,plo,cur,prv,tot:A(cur),ptot:prv?A(prv):null,
+    ch:G(r=>CAMP[r.c][1],k=>k).sort((a,b)=>CHS.indexOf(a.k)-CHS.indexOf(b.k)),
+    src:G(r=>CAMP[r.c][2],k=>k),
+    camp:G(r=>r.c,k=>CAMP[k][0]).map(x=>({...x,ch:CAMP[x.key][1],src:CAMP[x.key][2]}))};
+  const cp=M.camp.filter(x=>x.cpa!=null).map(x=>x.cpa).sort((a,b)=>a-b),med=cp.length?cp[cp.length>>1]:null;
+  M.camp.forEach(x=>x.st=x.cpa==null?'No cost':x.cpa<=med*.85?'High':x.cpa>=med*1.25?'Low':'Medium');
+  M.med=med;M.B=bk(cur,lo).map(A);M.PB=prv?bk(prv,plo).map(A):null;
+  M.L=M.B.map((_,i)=>dayStr(lo+i*sz()));
+}
+function analyze(){
+  const T=M.tot,P=M.ptot,g=(a,k)=>a?a[k]:null;
+  const dk={imp:dl(T.imp,g(P,'imp')),cv:dl(T.cv,g(P,'cv')),ctr:dl(T.ctr,g(P,'ctr')),cpc:dl(T.cpc,g(P,'cpc')),cvr:dl(T.cvr,g(P,'cvr'))};
+  const paid=M.ch.filter(c=>c.cpa!=null&&c.cv>0).sort((a,b)=>a.cpa-b.cpa),best=paid[0],worst=paid[paid.length-1];
+  const cs=M.camp.filter(c=>c.cpa!=null&&c.cv>0).sort((a,b)=>a.cpa-b.cpa),cb=cs[0],cw=cs.length>1?cs[cs.length-1]:null;
+  const sx=M.src.filter(s=>s.cpc!=null).sort((a,b)=>b.cpc-a.cpc)[0];
+  const adj={Impressions:dk.imp,Conversions:dk.cv,CTR:dk.ctr,CPC:dk.cpc==null?null:-dk.cpc};
+  const ent=Object.entries(adj).filter(e=>e[1]!=null).sort((a,b)=>a[1]-b[1]);
+  const recs=[];
+  if(best&&worst&&best.k!==worst.k)recs.push({t:'Reallocate budget toward the most efficient channel',a:`${worst.k} costs ${F.$$(worst.cpa)} per conversion, ${es(worst.cpa/best.cpa,1)} times the cost of ${best.k}.`,e:`CPA ${best.k}: ${F.$$(best.cpa)}; CPA ${worst.k}: ${F.$$(worst.cpa)}; ${worst.k} concentrates ${es(worst.sp/T.sp*100,0)}% of spend.`,x:`Move 10% of budget from ${worst.k} (${F.$(worst.sp*.1)}) to ${best.k}, validating scale capacity.`,k:`Overall CPA. Approximate potential: +${es(.1*worst.sp*(1/best.cpa-1/worst.cpa),0)} conversions if marginal efficiency held (assumption, not a guarantee).`});
+  if(cw&&cw.cpa>(M.med||0)*1.25)recs.push({t:`Optimize campaign ${cw.k}`,a:`It is the paid campaign with the highest cost per conversion (${F.$$(cw.cpa)}).`,e:`Median campaign CPA: ${F.$$(M.med)}; its conversion rate is ${F.p(cw.cvr)} and its CTR ${F.p(cw.ctr)}.`,x:'Review targeting and creatives; pause the worst-CPA ads if they do not improve within two weeks.',k:'Campaign CPA and conversion rate.'});
+  if(sx&&P&&sx.cpc>T.cpc*1.15)recs.push({t:`Review costs on ${sx.k}`,a:`It is the source with the highest CPC (${F.$$(sx.cpc)}).`,e:`Average CPC across the set: ${F.$$(T.cpc)}; the source is ${es((sx.cpc/T.cpc-1)*100,0)}% more expensive.`,x:'Adjust bids and review traffic quality before increasing spend on the source.',k:'Source CPC and CPA.'});
+  if(ent.length&&ent[0][1]<-1)recs.push({t:`Address the decline in ${ent[0][0]}`,a:`${ent[0][0]} worsened ${es(Math.abs(ent[0][1]),1)}% versus the previous period.`,e:`Changes: impressions ${F.d(dk.imp)}, conversions ${F.d(dk.cv)}, CTR ${F.d(dk.ctr)}, CPC ${F.d(dk.cpc)}.`,x:'Identify the campaign or channel with the largest drop in the tables below and fix it first.',k:ent[0][0]});
+  if(cb&&T.cpa!=null&&cb.cpa<T.cpa*.85)recs.push({t:`Scale ${cb.k}`,a:`It beats the average: CPA of ${F.$$(cb.cpa)} versus ${F.$$(T.cpa)} for the set.`,e:`${F.n0(cb.cv)} conversions with ${F.$(cb.sp)} of spend (${F.p(cb.cvr)} conversion rate).`,x:'Increase its budget gradually (10 to 15%) and watch that CPA does not degrade.',k:'Total conversions at stable CPA.'});
+  const pc=M.camp.filter(c=>c.sp>0),r=corr(pc.map(c=>c.sp),pc.map(c=>c.cv));
+  const fac=P?[['impressions',dk.imp],['CTR',dk.ctr],['conversion rate',dk.cvr]].filter(x=>x[1]!=null).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])):[];
+  const q1=P?`Impressions ${F.k(T.imp)} (${F.d(dk.imp)}) and conversions ${F.n0(T.cv)} (${F.d(dk.cv)}) versus the previous period; CTR ${F.p(T.ctr)} (${F.d(dk.ctr)}).`:`Impressions ${F.k(T.imp)}, conversions ${F.n0(T.cv)} and CTR ${F.p(T.ctr)}. This period has no comparable previous period.`;
+  const q2=best?`Best efficiency: ${best.k} with a CPA of ${F.$$(best.cpa)}${worst!==best?`; the least efficient is ${worst.k} (${F.$$(worst.cpa)})`:''}. Total spend: ${F.$(T.sp)}.`:'No paid spend in the current selection.';
+  const q3=(P&&fac.length?`The change in conversions (${F.d(dk.cv)}) is mostly associated with ${fac[0][0]} (${F.d(fac[0][1])}); the other factors move less. `:'')+(r==null?'':`Spend-conversion correlation across campaigns: r = ${es(r,2)}. This is an association observed in the data, not proof of causality.`);
+  const top=ent.length?[...ent].reverse()[0]:null,chg=Object.entries({Impressions:dk.imp,Conversions:dk.cv,CTR:dk.ctr,CPC:dk.cpc}).filter(e=>e[1]!=null).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
+  const concl=[['Overall performance',dk.cv==null?`The period recorded ${F.n0(T.cv)} conversions; there is no previous period to compare against.`:`Performance ${dk.cv>=0?'improved':'declined'}: conversions ${F.d(dk.cv)} (${F.n0(T.cv)}) with impressions ${F.d(dk.imp)}.`],
+    ['Budget efficiency',best?`${best.k} is the most efficient channel (CPA ${F.$$(best.cpa)})${cb?` and ${cb.k} the campaign with the lowest CPA (${F.$$(cb.cpa)})`:''}. Overall CPA: ${F.$$(T.cpa)}.`:'No paid spend to evaluate with these filters.'],
+    ['Main changes',chg?`The largest change is in ${chg[0]} (${F.d(chg[1])}). CTR ${F.p(T.ctr)}, CPC ${F.$$(T.cpc)}.`:'Without a previous period, no changes are calculated.'],
+    ['Opportunities',cw&&cw.cpa>(M.med||0)*1.25?`${cw.k} has a CPA of ${F.$$(cw.cpa)} (median ${F.$$(M.med)}): there is room for optimization.`:sx?`The source with the highest CPC is ${sx.k} (${F.$$(sx.cpc)}).`:'No campaigns with significant deviations detected.'],
+    ['Recommended action',recs.length?recs[0].x:'Maintain the current strategy and monitor weekly.']];
+  R={dk,recs,concl,q1,q2,q3,best,worst};
+}
+// ---------- charts ----------
+const NA='<div class="empty">No data</div>';
+function line(L,S,fmt,H=230){const W=680,m={l:52,r:12,t:10,b:22},al=S.flatMap(s=>s.v).filter(v=>v!=null);if(!al.length)return NA;
+  const hi=Math.max(...al,1e-4)*1.08,x=i=>m.l+(L.length>1?i*(W-m.l-m.r)/(L.length-1):(W-m.l-m.r)/2),y=v=>m.t+(1-v/hi)*(H-m.t-m.b);let g='';
+  for(let k=0;k<=4;k++){const v=hi*k/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/><text x="${m.l-6}" y="${y(v)+3.5}" text-anchor="end" font-size="10" fill="#6b7280">${fmt(v)}</text>`}
+  const step=Math.ceil(L.length/8);L.forEach((t,i)=>{if(i%step==0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#6b7280">${t}</text>`});
+  S.forEach(s=>{const p=s.v.map((v,i)=>v==null?null:x(i)+','+y(v)).filter(Boolean);
+    if(p.length)g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.w||1.8}" ${s.dash?'stroke-dasharray="4 3"':''} points="${p.join(' ')}"/>`;
+    s.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="6" fill="transparent" data-t="${s.n} (${L[i]}): ${fmt(v)}"/>`})});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`}
+function bars(it,fmt){if(!it.length)return NA;const W=360,rh=26,Lw=120,mx=Math.max(...it.map(i=>i.v),1e-4);
+  return `<svg viewBox="0 0 ${W} ${it.length*rh+4}" role="img">`+it.map((o,i)=>{const w=Math.max(2,(W-Lw-56)*o.v/mx);return `<text x="0" y="${i*rh+17}" font-size="11" fill="#374151">${o.n.length>19?o.n.slice(0,18)+'…':o.n}</text><rect x="${Lw}" y="${i*rh+5}" width="${w}" height="16" rx="3" fill="${o.c}" data-t="${o.n}: ${fmt(o.v)}"/><text x="${Lw+w+4}" y="${i*rh+17}" font-size="10.5" fill="#6b7280">${fmt(o.v)}</text>`}).join('')+'</svg>'}
+function scat(p){if(!p.length)return NA;const W=360,H=220,m={l:44,r:10,t:10,b:26},mx=Math.max(...p.map(a=>a.x),1)*1.1,my=Math.max(...p.map(a=>a.y),1)*1.1,x=v=>m.l+v/mx*(W-m.l-m.r),y=v=>H-m.b-v/my*(H-m.t-m.b);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img"><path d="M${m.l} ${m.t}V${H-m.b}H${W-m.r}" fill="none" stroke="#d1d5db"/><text x="${W/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="#6b7280">Spend (USD)</text><text x="4" y="14" font-size="10" fill="#6b7280">Conversions</text>`+p.map(a=>`<circle cx="${x(a.x)}" cy="${y(a.y)}" r="6" fill="${a.c}" fill-opacity=".8" data-t="${a.n}: ${F.$(a.x)} spent, ${F.n0(a.y)} conv."/>`).join('')+'</svg>'}
+const spark=(v,c)=>{const a=v.filter(x=>x!=null);if(a.length<2)return'';const lo=Math.min(...a),hi=Math.max(...a),W=200,H=34;return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${v.map((x,i)=>x==null?'':i/(v.length-1)*W+','+(H-3-(x-lo)/(hi-lo||1)*(H-6))).filter(Boolean).join(' ')}"/></svg>`};
+// ---------- tables ----------
+const SEL=['Channel','k'],COLS={
+ ch:[SEL,['Impressions','imp',F.k],['Clicks','clk',F.n0],['CTR','ctr',F.p,'hi'],['Spend','sp',F.$],['CPC','cpc',F.$$,'lo'],['Conversions','cv',F.n0,'hi'],['CPA','cpa',F.$$,'lo'],['Δ Conv.','dcv',F.d]],
+ src:[['Source','k'],['Impressions','imp',F.k],['Clicks','clk',F.n0],['CTR','ctr',F.p,'hi'],['Spend','sp',F.$],['CPC','cpc',F.$$,'lo'],['Conversions','cv',F.n0,'hi'],['CPA','cpa',F.$$,'lo'],['Δ Conv.','dcv',F.d]],
+ camp:[['Campaign','k'],['Channel','ch'],['Source','src'],['Impressions','imp',F.k],['Clicks','clk',F.n0],['CTR','ctr',F.p,'hi'],['Spend','sp',F.$],['CPC','cpc',F.$$,'lo'],['Conversions','cv',F.n0,'hi'],['CPA','cpa',F.$$,'lo'],['Status','st']],
+ eff:[SEL,['Spend','sp',F.$],['CPC','cpc',F.$$,'lo'],['CPM','cpm',F.$$,'lo'],['CPA','cpa',F.$$,'lo'],['Conv. per $1K','cpk',v=>v==null?'—':es(v,1),'hi']]};
+const CMP=f=>[[f,'k'],['Impressions','imp',F.k,'','t'],['% Δ','dimp',F.d],['CTR','ctr',F.p,'','t'],['% Δ','dctr',F.d]];
+const cell=(r,[,k,f])=>f?f(r[k]):r[k];
+function tbl(id,cols,rows){if(!rows.length)return NA;const s=st.sort[id];
+  if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return x==null?1:y==null?-1:s.d*(typeof x==='string'?x.localeCompare(y):x-y)});
+  const mk=cols.map(([,k,,g])=>{if(!g||rows.length<3)return null;const v=rows.map(r=>r[k]).filter(v=>v!=null);return v.length<3?null:{b:g==='hi'?Math.max(...v):Math.min(...v),w:g==='hi'?Math.min(...v):Math.max(...v)}});
+  return `<table><tr>${cols.map(([l,k])=>`<th tabindex="0" data-id="${id}" data-k="${k}">${l}${s&&s.k===k?(s.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr>`+rows.map(r=>'<tr>'+cols.map((c,i)=>{const[,k]=c,v=r[k];let cl='';if(mk[i]&&v!=null)cl=v===mk[i].b?'best':v===mk[i].w?'worst':'';
+    if(k==='st')return `<td><span class="st s${{High:1,Medium:2,Low:3}[v]||2}">${v}</span></td>`;if(k[0]==='d'){cl=v==null?'':v>=0?'up':'dn';return `<td class="${cl}">${v==null?'—':(v>=0?'▲ ':'▼ ')+es(Math.abs(v),1)+'%'}</td>`}return `<td class="${cl}${c[4]?' tn':''}">${cell(r,c)}</td>`}).join('')+'</tr>').join('')+'</table>'}
+// ---------- texts (PDF only) ----------
+const filtroTxt=()=>`Channel: ${st.ch==='all'?'all':st.ch==='paid'?'paid':st.ch}; source: ${st.src==='all'?'all':st.src}; campaign: ${st.camp==='all'?'all':st.camp}`;
+const perTxt=()=>`${dayStr(M.lo)}/2026 to ${dayStr(M.hi)}/2026`;
+function docHTML(){return `<h4>Architecture and data sources</h4><p>A single campaign-day record table (impressions, clicks, spend, conversions) feeds everything: filters select rows, one function aggregates and derives metrics, and KPIs, charts, tables, recommendations, conclusions and this PDF read from that same result. There are 12 campaigns (3 Programmatic, 4 Paid Search, 3 Paid Social, 2 Organic) and 7 sources: Amazon Ad Server, StackAdapt, LinkedIn Ads, Facebook Ads, Google Ads, Bing Ads, and Organic (GA) for organic traffic.</p>
+<h4>Variables and formulas</h4><p>CTR = clicks / impressions × 100; CPC = spend / clicks; CPM = spend / impressions × 1000; CPA = spend / conversions; conversion rate = conversions / clicks × 100. They are computed on the sums of the filtered set, not by averaging ratios. Organic has no cost, so its CPC, CPM, and CPA show as "—"; KPIs include organic traffic unless filtered to paid channels.</p>
+<h4>Synthetic data generation</h4><p>${es(ROWS.length)} records from January 1 to December 7, 2026, with a fixed seed (${CFG.seed}) so they are reproducible. Impressions = campaign base × weekly pattern × seasonality × trend × noise of ±${CFG.noise*100}%. Clicks = impressions × campaign CTR (never exceed impressions). Conversions = clicks × conversion rate (never exceed clicks). Spend = clicks × campaign CPC. Includes two controlled outliers: a click drop in Competitor Search (6 days from day 290) and a spike in Facebook Retargeting (4 days from day 200). Parameters are edited in CFG and CAMP inside the page code.</p>
+<h4>Limitations</h4><p>The data are synthetic and do not come from real advertising platforms. The explanations show associations observed in the data, not causality. Reallocation projections assume constant marginal efficiency.</p>`}
+// ---------- render ----------
+const KD=[['sp','Spend',F.$,'n'],['cpm','CPM',F.$$,'lo'],['ctr','CTR',F.p,'hi'],['cpc','CPC',F.$$,'lo'],['clk','Clicks',F.k,'hi'],['imp','Impressions',F.k,'hi'],['cv','Conversions',F.n0,'hi'],['cvr','Conversion rate',F.p,'hi']];
+const KD4=[['imp','Impressions','impressions',F.k],['cv','Conversions','actions',F.n0],['ctr','CTR','clicks / impressions',F.p],['cpc','CPC','USD per click',F.$$]];
+const PRE={all:['all','all'],paid:['paid','all'],search:['Paid Search','all'],social:['Paid Social','all'],seo:['Organic','SEO Blog'],osocial:['Organic','Organic Social'],prog:['Programmatic','all'],ecom:['all','Shopping Ads']};
+function render(){
+  compute();const empty=!M.cur.length;$('empty').hidden=!empty;$('body').hidden=empty;
+  document.querySelectorAll('[data-s]').forEach(e=>e.hidden=!e.dataset.s.split(' ').includes(st.v));
+  document.querySelectorAll('aside a').forEach(a=>{const f=a.dataset.f;a.classList.toggle('on',f?PRE[f][0]===st.ch&&PRE[f][1]===st.camp:a.dataset.v===st.v)});
+  if(empty){R=null;return}
+  analyze();const T=M.tot;
+  $('kpis').innerHTML=KD.map(([k,n,f,dir])=>{const P=M.ptot,d=P?dl(T[k],P[k]):null,good=d==null?'nu':(d>=0)===(dir!=='lo')?'up':'dn';return `<div class="card kpi"><div class="n">${n}</div><div class="v">${f(T[k])}</div><div class="d ${good}">${d==null?'—':(d>=0?'▲ ':'▼ ')+es(Math.abs(d),1)+'%'}</div>${spark(M.B.map(b=>b[k]),'#7b2fd0')}</div>`}).join('');
+  const m=st.m,fm={imp:F.k,cv:F.n0,ctr:F.p,cpc:F.$$}[m],S=[];
+  $('c1t').textContent={imp:'Impressions',cv:'Conversions',ctr:'CTR',cpc:'CPC'}[m]+' by channel';
+  CHS.forEach((c,i)=>{const rows=M.cur.filter(r=>CAMP[r.c][1]===c);if(rows.length){const B=bk(rows,M.lo);S.push({n:c,c:CC[i],v:M.L.map((_,j)=>B[j]&&B[j].length?A(B[j])[m]:null)})}});
+  if(M.PB)S.push({n:'Previous period total',c:'#9ca3af',dash:1,v:M.PB.map(b=>b[m])});
+  $('c1').innerHTML=line(M.L,S,fm,260);$('l1').innerHTML=S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('');
+  const pc=M.ch.filter(c=>c.cpa!=null).sort((a,b)=>a.cpa-b.cpa);
+  $('c2').innerHTML=bars(pc.map(c=>({n:c.k,v:c.cpa,c:CC[CHS.indexOf(c.k)]})),F.$$);
+  $('c3').innerHTML=bars(M.ch.filter(c=>c.sp>0).map(c=>({n:c.k,v:c.sp/T.sp*100,c:CC[CHS.indexOf(c.k)]})),v=>es(v,1)+'%');
+  $('c4').innerHTML=scat(M.camp.map(c=>({n:c.k,x:c.sp,y:c.cv,c:CC[CHS.indexOf(c.ch)]})));
+  $('c5').innerHTML=line(M.L,[{n:'CTR',c:'#7b2fd0',v:M.B.map(b=>b.ctr)}],F.p,120);$('c6').innerHTML=line(M.L,[{n:'CPC',c:'#e0457b',v:M.B.map(b=>b.cpc)}],F.$$,120);
+  $('c7').innerHTML=bars(M.ch.map(c=>({n:c.k,v:c.cv,c:CC[CHS.indexOf(c.k)]})),F.n0);
+  $('c8').innerHTML=bars([...M.src].sort((a,b)=>b.cv-a.cv).map(c=>({n:c.k,v:c.cv,c:'#7b2fd0'})),F.n0);
+  $('c9').innerHTML=bars([...M.camp].sort((a,b)=>b.cv-a.cv).slice(0,8).map(c=>({n:c.k,v:c.cv,c:CC[CHS.indexOf(c.ch)]})),F.n0);
+  $('t1').innerHTML=tbl('ch',CMP('Channel'),M.ch);$('t2').innerHTML=tbl('src',CMP('Source'),M.src);$('t3').innerHTML=tbl('camp',CMP('Campaign'),M.camp);
+}
+// ---------- events ----------
+const sync=()=>{$('fC').value=st.ch;$('fS').value=st.src;$('fK').value=st.camp};
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.f){[st.ch,st.camp]=PRE[a.dataset.f];sync()}if(a.dataset.v)st.v=a.dataset.v;render()});
+$('nav').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
+[['fP','per'],['fC','ch'],['fS','src'],['fK','camp'],['fM','m']].forEach(([i,k])=>$(i).addEventListener('change',e=>{st[k]=k==='per'?+e.target.value:e.target.value;render()}));
+document.addEventListener('click',e=>{const h=e.target.closest('th[data-k]');if(!h)return;const o=st.sort[h.dataset.id];st.sort[h.dataset.id]={k:h.dataset.k,d:o&&o.k===h.dataset.k?-o.d:1};render()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('th[data-k]')){e.preventDefault();e.target.click()}});
+const tip=$('tip');document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-t]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.t;tip.style.display='block'});
+document.addEventListener('mousemove',e=>{tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY+14)+'px'});
+async function save(name,blob){
+  const m=$('msg');
+  try{
+    if(window.claude?.use){
+      const dl=await window.claude.use('downloads');
+      if(dl){await dl.save({filename:name,data:blob});m.textContent='Report saved.';return}
+    }
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    m.textContent='Report saved.';
+  }catch(e){
+    m.textContent=e&&e.code==='declined'?'Download canceled.':'Could not save the report.';
+  }
+}
+// ---------- PDF (ONE PAGE) ----------
+function buildPDF(){
+  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+  const cl=s=>String(s).replace(/[▲▼]/g,'').replace(/[·–—]/g,'-').replace(/Δ/g,'Var.').replace(/≈/g,'~').replace(/[“”]/g,'"');
+  const MARGIN=12, PAGE_H=297, PAGE_W=210;
+  let y=14;
+  const P=(t,fs=8.5,c=55)=>{d.setFont('helvetica','normal');d.setFontSize(fs);d.setTextColor(c);const l=d.splitTextToSize(cl(t),PAGE_W-MARGIN*2);d.text(l,MARGIN,y);y+=l.length*4.2+1.2};
+  const TB=(cols,rows,y0)=>{d.autoTable({head:[cols.map(c=>c[0])],body:rows.map(r=>cols.map(c=>cl(cell(r,c)))),startY:y0,theme:'grid',styles:{fontSize:6.2,cellPadding:0.9},headStyles:{fillColor:[67,56,202]},margin:{left:MARGIN,right:MARGIN},tableWidth:PAGE_W-MARGIN*2});return d.lastAutoTable.finalY+2};
+
+  const T=M.tot,dk=R.dk;
+
+  d.setFont('helvetica','bold');d.setFontSize(8);d.setTextColor(67,56,202);d.text('IMPROVADO — MARKETING INSIGHTS',MARGIN,y);y+=6;
+  d.setFontSize(16);d.setTextColor(17,24,39);d.text('Executive Marketing Report',MARGIN,y);y+=5.5;
+  P(`Period: ${perTxt()}. Generated on 08/12/2026. Filters: ${filtroTxt()}. Synthetic data.`,7.8,100);
+
+  y+=1;KD4.forEach(([k,n,u,f],i)=>{const x=MARGIN+i*( (PAGE_W-MARGIN*2)/4 );d.setDrawColor(229,231,235);d.roundedRect(x,y,(PAGE_W-MARGIN*2)/4-2,18,2,2);d.setFontSize(6.5);d.setTextColor(107,114,128);d.text(n,x+2,y+4);d.setFontSize(11);d.setTextColor(17,24,39);d.setFont('helvetica','bold');d.text(cl(f(T[k])),x+2,y+10);d.setFont('helvetica','normal');d.setFontSize(6.2);d.setTextColor(107,114,128);d.text(cl(u),x+2,y+13.5);d.text(dk[k]==null?'No previous period':cl(F.d(dk[k]))+' vs. prior',x+2,y+16.5)});
+  y+=22;
+
+  d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(67,56,202);d.text('1. How are we doing?',MARGIN,y);y+=4;
+  P(R.q1,7.8);
+
+  d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(67,56,202);d.text('2. How well are we spending?',MARGIN,y);y+=4;
+  P(R.q2,7.8);
+
+  d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(67,56,202);d.text('3. Why did it happen?',MARGIN,y);y+=4;
+  P(R.q3||'No previous period or enough paid campaigns to explain changes.',7.8);
+
+  d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(67,56,202);d.text('4. Where exactly? Performance by channel',MARGIN,y);y+=4;
+  y=TB(COLS.ch,M.ch,y);
+
+  d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(67,56,202);d.text('5. What do we do?',MARGIN,y);y+=4;
+  if(R.recs.length){R.recs.slice(0,3).forEach(r=>{P(r.t,8.2,17);P(`${r.x}`,7.6)});}else P('No variation sufficient for specific recommendations with these filters.',7.8);
+
+  d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(67,56,202);d.text('6. Executive conclusions',MARGIN,y);y+=4;
+  R.concl.slice(0,3).forEach((c,i)=>{P(`${i+1}. ${c[0]}: ${c[1]}`,7.8)});
+
+  d.setFontSize(6.5);d.setTextColor(150);d.text(`Improvado — Executive Report (synthetic data) — page 1/1`,MARGIN,290);
+  return d;
+}
+$('pdf').addEventListener('click',()=>{if(!R){$('msg').textContent='No data for the report with these filters.';return}
+  if(!window.jspdf||!window.jspdf.jsPDF.API.autoTable){$('msg').textContent='Could not load the PDF generator.';return}
+  save('executive-marketing-report.pdf',buildPDF().output('blob'))});
+render();
+</script>
+</body></html>
